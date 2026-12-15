@@ -165,6 +165,10 @@ int adx_wav_init(void)
 
 void adx_wav_shutdown(void)
 {
+    /* Nothing to tear down before a successful init (stream_mutex does not
+     * exist yet), or after a previous shutdown. The in-game reset can exit
+     * from either side of wav_init(). */
+    if (sndwav_status != SNDDRV_STATUS_READY) return;
     sndwav_status = SNDDRV_STATUS_DONE;
     if (audio_thread) {
         thd_join(audio_thread, NULL);
