@@ -184,7 +184,11 @@ int adp_wav_init(void)
 
 void adp_wav_shutdown(void)
 {
-    /* Real teardown — only call this at program exit. */
+    /* Real teardown — only call this at program exit. Nothing to tear down
+     * before a successful init (stream_mutex does not exist yet), or after a
+     * previous shutdown. The in-game reset can exit from either side of
+     * adp_wav_init(). */
+    if (sndwav_status != SNDDRV_STATUS_READY) return;
     sndwav_status = SNDDRV_STATUS_DONE;
     if (audio_thread) {
         thd_join(audio_thread, NULL);
