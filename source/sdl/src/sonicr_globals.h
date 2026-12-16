@@ -424,7 +424,7 @@ extern int          g_postRaceCameraMode;   /* 0x00901C84 */
 extern int          g_introCountdown;       /* 0x00901CC4 */
 extern int          g_orbitAngle;           /* 0x00901C50 */
 extern int          g_isMultiRace;          /* 0x008FB94C — true iff g_raceType == RACE_TYPE_MULTIPLAYER (1); gates 2P split-screen camera/physics/lap-distance */
-extern int          g_playerCount;          /* 0x008FB99C — number of racers; single-race intro anim threshold is g_playerCount+4 */
+extern int          g_unused8FB99C;         /* 0x008FB99C — always 0: the binary only ever writes 0 (0x470CAE) */
 extern int          g_viewportIndex;        /* 0x006E991C */
 extern int          g_exitRaceFlag;         /* 0x00901C18 */
 extern int          g_isPaused;             /* 0x00901C30 */

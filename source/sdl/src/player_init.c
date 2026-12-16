@@ -54,7 +54,6 @@ int g_precompSpeed3;     /* DAT_00540040 */
 int g_precompSpeed4;     /* DAT_00540044 */
 int g_rbUnknown54;       /* DAT_00540054 — per-track value (3,4,3,2), only written */
 int g_aiTurnThreshold;   /* DAT_00540060 — per-track AI steering threshold */
-int g_gpTopPositions = 0;/* g_gpTopPositions — GP top position flag */
 extern int g_difficultyParam;   /* canonical in globals_extra.c */
 unsigned char g_difficultyModeC; /* 0x8FB9A0 — difficulty/unlock state byte */
 unsigned char g_gpWonBits;       /* 0x8FB9A1 — championship: tracks the player has won */
@@ -268,8 +267,6 @@ void InitAllPlayersForRace(void)
  */
 void ComputeBaseSpeed(int difficulty)
 {
-    extern int g_gpTopPositions;
-
     int charId = g_playerBase[0].charId;                     /* 0x8fd5e6 */
     int speedTier = difficulty * 2 + 1;                       /* 1-7 based on difficulty */
     if ((charId == CHAR_SUPER_SONIC && g_trackId == TRACK_RADIANT_EMERALD) || g_raceType == RACE_SPECIAL) {
@@ -313,7 +310,7 @@ void ComputeBaseSpeed(int difficulty)
     int penalty = (unsigned int)s_speedModTable[charId + g_trackId * 0x10] * (speedTier + 1);
     unsigned int speed = baseSpeed - (penalty / 32);
 
-    if (g_gpTopPositions == 1 && g_demoMode != DEMO_TITLE) {          /* binary 0x4216df: ×2/3 */
+    if (g_unused8FB99C == 1 && g_demoMode != DEMO_TITLE) {            /* binary 0x4216df: ×2/3, never taken */
         speed = (speed & 0xffff) - (int)((speed & 0xffff) / 3);
     }
     if (g_raceSubMode == SUBMODE_TAG) {                                  /* binary 0x421702: halve for tag mode */

@@ -420,7 +420,7 @@ void TickPlayerAnimation(Player *player)
                  * PREPARE TO CHALLENGE scene while the human looked fine. */
                 finalAnim = ANIM_INTRO;
             }
-            else if (player->racePosition >= g_playerCount + 4) {
+            else if (player->racePosition >= g_unused8FB99C + 4) {
                 finalAnim = ANIM_LOSE_POSE;   /* 0x422279: ecx = 7, signed jge */
             }
             else {

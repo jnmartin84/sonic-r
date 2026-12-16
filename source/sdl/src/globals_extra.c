@@ -1037,7 +1037,7 @@ int g_initFeatureB;                     /* 0x006D9AE8 */
 int g_initFeatureC;                     /* 0x00675C1C */
 
 int g_difficultyParam;                  /* 0x008FB97C */
-int g_playerCount;                      /* 0x008FB99C */
+int g_unused8FB99C;                     /* 0x008FB99C — always 0 */
 
 /* Flyover camera state — UNION with player score arrays (different game states).
  * Binary address 0x902008-0x902048 is shared: flyover during intro, scores during race.
