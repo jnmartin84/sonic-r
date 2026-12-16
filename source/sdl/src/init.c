@@ -901,6 +901,14 @@ void InitJoystickConfig(void)
      * stick clicks, and MISC1 / the paddles / the touchpad. */
 #endif
 
+    /* The slot template at 0x675300 is the name plus the bindings at +0x104
+     * (0x675404) and the button count at +0x118, so every slot starts out with
+     * working buttons (0x477C6C-0x477CC1). */
+    short defaultCount = JOY_SLOT_CFG_WORDS;                 /* 0x477CA5: 10 */
+    memcpy(g_joystickNameBuf + 0x104, g_joystickConfigWords,
+           JOY_SLOT_CFG_WORDS * sizeof(short));
+    memcpy(g_joystickNameBuf + 0x118, &defaultCount, sizeof defaultCount);
+
     for (int i = 0; i < 4; i++) {
         memcpy(g_joystickSlots[i], g_joystickNameBuf, 282);
         g_joystickSlotActive[i] = 0;

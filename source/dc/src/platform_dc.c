@@ -58,6 +58,8 @@ extern unsigned char g_keyPressState[320];
 extern short g_joystickConfigWords[];
 extern char g_joystickSlots[4][282];
 extern short g_joystickDeviceFlags[8];
+extern int g_initFeatureC;              /* detected pad count */
+extern void SyncJoystickSlots(void);    /* 0x477D94 */
 extern char g_joystickDeviceNames[4][260]; /* 0x00675C54, stride 0x104 */
 
 /* Every Dreamcast pad reports the same identity as far as we care — a port is
@@ -787,6 +789,14 @@ int platform_poll_gamepads(unsigned short *joySlotState, int maxSlots)
     {
         memset(&g_keyPressState[s * JOY_BUTTONS_PER_SLOT], 0,
                JOY_BUTTONS_PER_SLOT);
+    }
+
+    /* Hotplug: a pad was plugged in or removed since the last registration.
+     * Publish the connected pads again and let SyncJoystickSlots give any new
+     * one its saved or default mapping. */
+    if (found != s_gamepadCount) {
+        g_initFeatureC = platform_init_gamepads();
+        SyncJoystickSlots();
     }
 
     return found;
